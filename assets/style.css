@@ -1,0 +1,98 @@
+:root {
+    --tinta: #1f2a37;
+    --kertas: #f6f7f9;
+    --putih: #ffffff;
+    --biru: #1d4f91;
+    --garis: #d9dee5;
+    --hijau: #1f7a4d;
+    --kuning: #b7791f;
+    --merah: #b42318;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--tinta);
+    background: var(--kertas);
+    line-height: 1.5;
+}
+h1, h2 { line-height: 1.2; }
+a { color: var(--biru); }
+
+/* Login */
+.halaman-login { display: grid; place-items: center; min-height: 100vh; padding: 1rem; }
+.login-container {
+    width: 100%; max-width: 380px;
+    background: var(--putih);
+    border: 1px solid var(--garis);
+    border-radius: 8px;
+    padding: 2rem;
+}
+.login-container h1 { margin: 0 0 .25rem; font-size: 1.6rem; }
+.sub { margin: 0 0 1.5rem; color: #5b6673; }
+
+/* Form */
+label { display: block; margin: 1rem 0 .25rem; font-weight: 600; font-size: .9rem; }
+input, select, textarea {
+    width: 100%; padding: .6rem .7rem;
+    border: 1px solid var(--garis); border-radius: 6px;
+    font: inherit; background: var(--putih);
+}
+button {
+    width: 100%; margin-top: 1.5rem; padding: .7rem;
+    background: var(--biru); color: #fff;
+    border: 0; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer;
+}
+button:hover { background: #163e73; }
+:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+
+.btn-kecil { width: auto; margin: 0; padding: .3rem .7rem; font-size: .85rem; }
+.btn-bahaya { background: var(--merah); }
+.btn-bahaya:hover { background: #8f1c12; }
+
+.alert { padding: .7rem .9rem; border-radius: 6px; margin-bottom: 1rem; font-size: .9rem; }
+.alert-error { background: #fdecea; color: var(--merah); border: 1px solid #f5c2bd; }
+.alert-sukses { background: #dff3e8; color: var(--hijau); border: 1px solid #b7e0c8; }
+
+/* Layout dalam */
+.topbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem;
+    padding: .8rem 1.5rem; background: var(--tinta); color: #fff;
+}
+.topbar a { color: #fff; text-decoration: none; }
+.topbar .brand { font-weight: 700; }
+.topbar nav { display: flex; gap: 1rem; flex: 1; }
+.topbar nav a:hover, .akun a:hover { text-decoration: underline; }
+.akun { display: flex; gap: 1rem; font-size: .9rem; }
+.konten { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+
+.ringkasan { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 2rem; }
+.ringkasan div {
+    flex: 1 1 160px; background: var(--putih);
+    border: 1px solid var(--garis); border-radius: 8px; padding: 1rem;
+}
+.ringkasan strong { font-size: 1.8rem; display: block; }
+
+.kartu {
+    background: var(--putih); border: 1px solid var(--garis);
+    border-radius: 8px; padding: 1.2rem; margin-bottom: 1.5rem;
+}
+.kartu h2 { margin-top: 0; }
+.meta { color: #5b6673; font-size: .9rem; margin: 0 0 .5rem; }
+.baris { display: flex; flex-wrap: wrap; gap: 1rem; }
+.baris > div { flex: 1 1 160px; }
+
+table {
+    width: 100%; border-collapse: collapse;
+    background: var(--putih); border: 1px solid var(--garis);
+}
+th, td { text-align: left; padding: .65rem .8rem; border-bottom: 1px solid var(--garis); }
+th { background: #eef1f5; font-size: .9rem; }
+
+.badge { padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; background: #eef1f5; }
+.badge-berjalan, .badge-dikerjakan { background: #fdf3dc; color: var(--kuning); }
+.badge-selesai { background: #dff3e8; color: var(--hijau); }
+
+@media (max-width: 640px) {
+    table { display: block; overflow-x: auto; }
+}
