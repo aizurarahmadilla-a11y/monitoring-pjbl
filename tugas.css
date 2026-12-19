@@ -1,0 +1,70 @@
+/* Tambahan untuk fitur Tugas. Dimuat SETELAH panel.css. Tidak mengubah panel.css. */
+
+/* Badge status tambahan */
+.status-dikerjakan { background: #e0e7ff; color: #4338ca; }
+.status-terlambat  { background: #fee2e2; color: #b91c1c; }
+
+/* Bilah progres */
+.bar-wrap { display: flex; align-items: center; gap: 10px; min-width: 130px; }
+.bar { flex: 1; height: 8px; background: #e5edfb; border-radius: 999px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: linear-gradient(90deg, #60a5fa, #2563eb); border-radius: 999px; }
+.bar-wrap small { font-size: 11px; font-weight: 600; color: #38578d; min-width: 36px; text-align: right; }
+
+/* Teks bantu */
+.sub-text { display: block; margin-top: 3px; font-size: 11px; font-weight: 400; color: #94a3b8; line-height: 1.6; }
+.page-title { font-size: 22px; font-weight: 700; color: #1e3a8a; margin-bottom: 6px; }
+.page-sub { font-size: 13px; color: #8491a9; margin-bottom: 24px; }
+
+/* Filter */
+.filter-bar { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+.filter-bar .field { flex: 1 1 200px; }
+.filter-bar .aksi { flex: 0 0 auto; }
+
+/* Tab status (siswa) */
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.tab {
+    padding: 9px 16px; border-radius: 999px; background: #fff; border: 1px solid #e3eaf8;
+    font-size: 12px; font-weight: 600; color: #53678f; transition: 0.3s;
+}
+.tab:hover, .tab.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+
+/* Kartu tugas (siswa) */
+.task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+.task-item {
+    background: #fff; border: 1px solid #edf1fa; border-top: 4px solid #3b82f6; border-radius: 20px;
+    padding: 22px; box-shadow: 0 5px 20px #1e3a8a08; display: flex; flex-direction: column; gap: 12px;
+}
+.task-item.is-selesai { border-top-color: #16a34a; }
+.task-item.is-terlambat { border-top-color: #dc2626; }
+.task-item-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.task-item h3 { font-size: 15px; color: #1e3a8a; line-height: 1.5; }
+.task-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 11px; color: #8491a9; }
+.task-meta i { color: #3b82f6; margin-right: 5px; }
+.task-desc { font-size: 12px; line-height: 1.8; color: #53627d; }
+.task-foot { margin-top: auto; display: flex; flex-direction: column; gap: 14px; }
+
+/* Halaman update progres */
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: 22px; align-items: start; }
+.task-info { background: #f5f8ff; border: 1px solid #e3eaf8; border-radius: 14px; padding: 16px; margin: 6px 0 20px; }
+.task-info h3 { font-size: 14px; color: #1e3a8a; margin-bottom: 8px; }
+.range-row { display: flex; align-items: center; gap: 14px; }
+.field .range-row input[type=range] { flex: 1; padding: 0; border: 0; accent-color: #2563eb; }
+.field .range-row input[type=number] { width: 92px; flex: 0 0 auto; }
+.hint { font-size: 11px; color: #94a3b8; line-height: 1.7; }
+.link-plain { color: #3b82f6; font-weight: 600; }
+.btn-block { width: 100%; justify-content: center; }
+.notice {
+    background: #eff6ff; border: 1px solid #dbeafe; color: #1e3a8a; border-radius: 12px;
+    padding: 12px 16px; font-size: 12px; line-height: 1.7; margin-bottom: 22px;
+}
+.notice i { margin-right: 8px; color: #3b82f6; }
+
+@media (max-width: 1000px) {
+    .split { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+    .task-grid { grid-template-columns: 1fr; }
+    .filter-bar .aksi { width: 100%; }
+    .filter-bar .aksi .btn { flex: 1; justify-content: center; }
+    .page-title { font-size: 19px; }
+}

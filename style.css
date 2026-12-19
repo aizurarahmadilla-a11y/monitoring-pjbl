@@ -1,0 +1,1276 @@
+/* =========================================
+   DASHBOARD GURU - MONITORING PJBL
+========================================= */
+
+.panel-guru {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    font-family: 'Poppins', sans-serif;
+    background: #f2f5ff;
+    color: #263b60;
+}
+
+/* SIDEBAR */
+
+.panel-guru .sidebar {
+    width: 300px;
+    min-width: 300px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #21468f, #172f68);
+    color: white;
+    padding: 30px 21px;
+/* =========================================
+   REDESIGN DASHBOARD GURU
+   MONITORING PJBL
+========================================= */
+
+.panel-guru {
+    background: #f5f6fc;
+    color: #263354;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* SIDEBAR */
+.panel-guru .sidebar {
+    width: 270px;
+    min-width: 270px;
+    padding: 28px 20px;
+    background: linear-gradient(160deg, #302b75, #5146a5 55%, #37317f);
+    box-shadow: 5px 0 25px rgba(40, 35, 100, .10);
+}
+
+.panel-guru .brand {
+    padding-bottom: 42px;
+}
+
+.panel-guru .brand-icon {
+    color: #c9c4ff;
+}
+
+.panel-guru .menu-title {
+    color: #bcb8ed;
+}
+
+.panel-guru .menu {
+    gap: 9px;
+}
+
+.panel-guru .menu a {
+    padding: 15px 17px;
+    border-radius: 12px;
+    color: #deddf7;
+}
+
+.panel-guru .menu a:hover,
+.panel-guru .menu a.active {
+    background: rgba(255,255,255,.17);
+    color: white;
+    box-shadow: inset 3px 0 #c9c4ff;
+}
+
+.panel-guru .sidebar-bottom {
+    background: rgba(255,255,255,.10);
+    border-color: rgba(255,255,255,.13);
+}
+
+/* MAIN */
+.panel-guru .main {
+    margin-left: 270px;
+}
+
+.panel-guru .topbar {
+    min-height: 82px;
+    padding: 15px 38px;
+    box-shadow: 0 3px 15px rgba(40, 45, 90, .03);
+}
+
+.panel-guru .topbar-text {
+    font-weight: 500;
+    color: #8991aa;
+}
+
+.panel-guru .profile-icon {
+    background: #eeedff;
+    color: #6558c7;
+}
+
+/* CONTENT */
+.panel-guru .content {
+    padding: 35px 38px;
+    max-width: 1600px;
+}
+
+/* WELCOME BANNER */
+.panel-guru .welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 40px;
+    margin-bottom: 32px;
+    border-radius: 22px;
+    background: linear-gradient(115deg, #433b91, #7165cf);
+    color: white;
+    box-shadow: 0 12px 30px rgba(78, 67, 167, .16);
+}
+
+.panel-guru .welcome::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 35px solid rgba(255,255,255,.08);
+    right: -55px;
+    top: -90px;
+}
+
+.panel-guru .welcome h1 {
+    color: white;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.panel-guru .welcome p {
+    color: #e4e2ff;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 650px;
+}
+
+.panel-guru .welcome-icon {
+    color: rgba(255,255,255,.22);
+    font-size: 75px;
+}
+
+/* SECTION HEADING */
+.panel-guru .section-heading {
+    margin: 0 0 18px;
+}
+
+.panel-guru .section-heading h2 {
+    color: #302d59;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 5px;
+}
+
+.panel-guru .section-heading small {
+    color: #9299ad;
+    font-size: 12px;
+}
+
+/* STATISTICS */
+.panel-guru .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.panel-guru .stat-card {
+    background: white;
+    padding: 23px 19px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #eeeff7;
+    box-shadow: 0 5px 20px rgba(44, 42, 90, .04);
+    transition: .25s ease;
+}
+
+.panel-guru .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(44, 42, 90, .09);
+}
+
+.panel-guru .stat-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    border-radius: 15px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+}
+
+.panel-guru .stat-icon.blue {
+    background: #e9efff;
+    color: #5269d8;
+}
+
+.panel-guru .stat-icon.green {
+    background: #e2f8ed;
+    color: #22a66a;
+}
+
+.panel-guru .stat-icon.purple {
+    background: #f0eaff;
+    color: #8962d7;
+}
+
+.panel-guru .stat-icon.orange {
+    background: #fff1df;
+    color: #e99a37;
+}
+
+.panel-guru .stat-number {
+    color: #302d59;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.panel-guru .stat-label {
+    color: #9399ac;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* TASK PANEL */
+.panel-guru .task-card {
+    background: white;
+    padding: 27px;
+    margin-bottom: 27px;
+    border: 1px solid #eeeff7;
+    border-radius: 19px;
+    box-shadow: 0 5px 20px rgba(44, 42, 90, .04);
+}
+
+.panel-guru .task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.panel-guru .task-header h2 {
+    color: #302d59;
+    font-size: 19px;
+    margin: 0;
+}
+
+.panel-guru .task-header h2 i {
+    color: #695dc4;
+    margin-right: 8px;
+}
+
+.panel-guru .task-header .btn {
+    background: #6256bd;
+    color: white;
+    text-decoration: none;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.panel-guru .task-header .btn:hover {
+    background: #473b9d;
+    transform: translateY(-2px);
+}
+
+/* TABLE */
+.panel-guru .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.panel-guru table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.panel-guru table th {
+    background: #f4f3fc;
+    color: #615b91;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #e9e7f5;
+}
+
+.panel-guru table td {
+    color: #68718a;
+    font-size: 12px;
+    padding: 17px 15px;
+    border-bottom: 1px solid #f0f0f6;
+}
+
+.panel-guru table tbody tr:hover {
+    background: #fafaff;
+}
+
+.panel-guru .task-name a {
+    color: #5148a3;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.panel-guru .task-name a:hover {
+    color: #8175df;
+}
+
+/* EMPTY STATE */
+.panel-guru .empty {
+    text-align: center;
+    padding: 35px 15px;
+    color: #9299ad;
+}
+
+.panel-guru .empty i {
+    color: #9b91dc;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.panel-guru .empty h3 {
+    color: #49446f;
+    font-size: 16px;
+}
+
+.panel-guru .empty p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* FOOTER */
+.panel-guru .footer {
+    background: white;
+    border-top: 1px solid #eeeff7;
+    color: #9299ad;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .panel-guru .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .panel-guru .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 10px;
+    }
+
+    .panel-guru .main {
+        margin-left: 75px;
+    }
+
+    .panel-guru .content {
+        padding: 20px 14px;
+    }
+
+    .panel-guru .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-guru .welcome {
+        padding: 25px 22px;
+    }
+
+    .panel-guru .welcome h1 {
+        font-size: 21px;
+    }
+
+    .panel-guru .welcome-icon {
+        font-size: 40px;
+    }
+
+    .panel-guru .task-card {
+        padding: 17px;
+    }
+
+    .panel-guru .task-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 100;
+}
+
+.panel-guru .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 5px 10px 45px;
+}
+
+.panel-guru .brand-icon {
+    font-size: 43px;
+    color: #c7e0ff;
+}
+
+.panel-guru .brand h2 {
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 0;
+    font-weight: 800;
+    color: white;
+}
+
+.panel-guru .menu-title {
+    color: #b6cbf5;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 0 0 18px 15px;
+    font-weight: 600;
+}
+
+.panel-guru .menu {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.panel-guru .menu a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 18px;
+    color: #e3edff;
+    text-decoration: none;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: 500;
+    transition: .25s;
+}
+
+.panel-guru .menu a i {
+    width: 22px;
+    font-size: 19px;
+    text-align: center;
+}
+
+.panel-guru .menu a:hover,
+.panel-guru .menu a.active {
+    background: #3b82f6;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,.12);
+}
+
+.panel-guru .sidebar-bottom {
+    margin-top: auto;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 17px;
+    padding: 18px;
+    color: #e7efff;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.panel-guru .sidebar-bottom i {
+    font-size: 25px;
+    color: #ffd34e;
+}
+
+.panel-guru .sidebar-bottom p {
+    margin: 8px 0 0;
+}
+
+/* AREA KONTEN */
+
+.panel-guru .main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 300px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.panel-guru .topbar {
+    min-height: 96px;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    border-bottom: 1px solid #edf0f7;
+}
+
+.panel-guru .topbar-text {
+    color: #8793a8;
+    font-size: 14px;
+}
+
+.panel-guru .topbar-text i {
+    color: #7184a8;
+}
+
+.panel-guru .profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.panel-guru .profile-icon {
+    width: 52px;
+    height: 52px;
+    background: #e5efff;
+    color: #3478e5;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.panel-guru .profile-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #243d6b;
+}
+
+.panel-guru .profile-role {
+    font-size: 12px;
+    color: #91a0b6;
+}
+
+/* ISI KONTEN */
+
+.panel-guru .content {
+    flex: 1;
+    padding: 36px 42px;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+/* BANNER */
+
+.panel-guru .guru-welcome {
+    background: linear-gradient(110deg, #dcecff, #ece9ff);
+    border-radius: 24px;
+    padding: 36px;
+    min-height: 160px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    overflow: hidden;
+}
+
+.panel-guru .guru-label {
+    display: inline-block;
+    color: #3977cf;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.panel-guru .guru-welcome h1 {
+    font-size: 29px;
+    color: #21468f;
+    font-weight: 800;
+    margin: 0 0 12px;
+}
+
+.panel-guru .guru-welcome p {
+    color: #64799c;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+.panel-guru .guru-welcome-icon {
+    font-size: 90px;
+    color: #8db5f4;
+    padding: 0 15px;
+}
+
+/* JUDUL BAGIAN */
+
+.panel-guru .guru-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.panel-guru .guru-section-heading h2 {
+    font-size: 21px;
+    color: #263d68;
+    margin: 0 0 5px;
+}
+
+.panel-guru .guru-section-heading p {
+    margin: 0;
+    font-size: 13px;
+    color: #91a0b6;
+}
+
+.panel-guru .guru-info {
+    font-size: 12px;
+    color: #91a0b6;
+}
+
+/* KARTU STATISTIK */
+
+.panel-guru .guru-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+.panel-guru .guru-stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 19px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 5px 20px rgba(42,69,120,.04);
+    transition: .25s;
+}
+
+.panel-guru .guru-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(42,69,120,.09);
+}
+
+.panel-guru .guru-stat-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+}
+
+.panel-guru .icon-blue {
+    background: #e1efff;
+    color: #3984e9;
+}
+
+.panel-guru .icon-orange {
+    background: #fff0db;
+    color: #ed9a28;
+}
+
+.panel-guru .icon-green {
+    background: #dcf9e8;
+    color: #20a66a;
+}
+
+.panel-guru .guru-stat-info h3 {
+    font-size: 29px;
+    margin: 0 0 3px;
+    color: #244681;
+    font-weight: 800;
+}
+
+.panel-guru .guru-stat-info p {
+    margin: 0;
+    color: #8c9bb0;
+    font-size: 13px;
+}
+
+/* TABEL PROYEK */
+
+.panel-guru .guru-project-panel {
+    background: white;
+    padding: 28px;
+    border-radius: 21px;
+    box-shadow: 0 5px 20px rgba(42,69,120,.04);
+}
+
+.panel-guru .guru-project-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.panel-guru .guru-project-heading h2 {
+    font-size: 20px;
+    color: #263d68;
+    margin: 0 0 7px;
+}
+
+.panel-guru .guru-project-heading h2 i {
+    color: #4285e9;
+    margin-right: 8px;
+}
+
+.panel-guru .guru-project-heading p {
+    margin: 0;
+    color: #94a0b3;
+    font-size: 12px;
+}
+
+.panel-guru .guru-add-button {
+    background: #3982ed;
+    color: white;
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.panel-guru .guru-add-button:hover {
+    background: #2466ca;
+}
+
+.panel-guru .guru-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.panel-guru .guru-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border: 0;
+    min-width: 600px;
+}
+
+.panel-guru .guru-table th {
+    background: #edf5ff;
+    color: #45638d;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 17px;
+    border: 0;
+    text-align: left;
+}
+
+.panel-guru .guru-table td {
+    padding: 18px 17px;
+    border-bottom: 1px solid #edf0f5;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.panel-guru .guru-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.panel-guru .guru-project-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #344d76;
+}
+
+.panel-guru .guru-project-mini-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    background: #e6f0ff;
+    color: #4487e8;
+    border-radius: 10px;
+}
+
+.panel-guru .guru-calendar-icon {
+    color: #8da7ca;
+    margin-right: 5px;
+}
+
+.panel-guru .guru-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.panel-guru .status-berjalan {
+    background: #fff2d9;
+    color: #c88720;
+}
+
+.panel-guru .status-selesai {
+    background: #ddf8e9;
+    color: #198653;
+}
+
+.panel-guru .status-lain {
+    background: #e9eff9;
+    color: #60718c;
+}
+
+/* DATA KOSONG */
+
+.panel-guru .guru-empty {
+    text-align: center;
+    padding: 45px 15px !important;
+    color: #91a0b6;
+}
+
+.panel-guru .guru-empty > i {
+    font-size: 40px;
+    color: #a9c8f4;
+}
+
+.panel-guru .guru-empty p {
+    font-weight: 600;
+    color: #526b91;
+    margin: 12px 0 4px;
+}
+
+.panel-guru .guru-empty span {
+    font-size: 12px;
+}
+
+.panel-guru .guru-table-footer {
+    padding-top: 18px;
+    color: #94a0b3;
+    font-size: 11px;
+}
+
+.panel-guru .guru-table-footer i {
+    margin-right: 5px;
+}
+
+/* FOOTER */
+
+.panel-guru .footer {
+    padding: 20px 40px;
+    text-align: center;
+    color: #94a0b3;
+    font-size: 11px;
+    background: white;
+    border-top: 1px solid #edf0f7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .panel-guru .sidebar {
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .panel-guru .main {
+        margin-left: 240px;
+    }
+
+    .panel-guru .content {
+        padding: 28px 24px;
+    }
+
+    .panel-guru .guru-statistics {
+        gap: 12px;
+    }
+
+    .panel-guru .guru-stat-card {
+        padding: 18px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 760px) {
+    .panel-guru .sidebar {
+        width: 75px;
+        min-width: 75px;
+        padding: 20px 10px;
+    }
+
+    .panel-guru .brand {
+        justify-content: center;
+        padding: 5px 0 35px;
+    }
+
+    .panel-guru .brand h2,
+    .panel-guru .menu-title,
+    .panel-guru .menu a span,
+    .panel-guru .sidebar-bottom {
+        display: none;
+    }
+
+    .panel-guru .menu a {
+        justify-content: center;
+        padding: 16px 5px;
+    }
+
+    .panel-guru .menu a i {
+        font-size: 20px;
+    }
+
+    .panel-guru .main {
+        margin-left: 75px;
+    }
+
+    .panel-guru .topbar {
+        padding: 15px;
+    }
+
+    .panel-guru .content {
+        padding: 20px 14px;
+    }
+
+    .panel-guru .guru-statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-guru .guru-welcome {
+        padding: 23px;
+    }
+
+    .panel-guru .guru-welcome h1 {
+        font-size: 21px;
+    }
+
+    .panel-guru .guru-welcome-icon {
+        font-size: 45px;
+    }
+
+    .panel-guru .guru-project-panel {
+        padding: 17px;
+    }
+
+    .panel-guru .guru-project-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .panel-guru .guru-info {
+        display: none;
+    }
+
+    .panel-guru .footer {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .panel-guru .profile-name {
+        font-size: 11px;
+    }
+
+    .panel-guru .topbar-text {
+        font-size: 11px;
+    }
+
+    .panel-guru .guru-welcome-icon {
+        display: none;
+    }
+}
+
+/* ==========================================
+   DASHBOARD GURU - DESAIN MODERN
+========================================== */
+
+.panel-guru {
+    background: #f4f5fb !important;
+    color: #252641;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+/* AREA KONTEN */
+.panel-guru .main {
+    margin-left: 270px !important;
+    padding: 30px !important;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.panel-guru .sidebar {
+    width: 270px !important;
+    min-width: 270px !important;
+    background: linear-gradient(160deg, #29245f, #5146a5) !important;
+    color: white;
+    box-shadow: 5px 0 20px rgba(35, 30, 90, 0.12);
+}
+
+/* BANNER SAMBUTAN */
+.panel-guru .welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 35px !important;
+    margin-bottom: 30px;
+    border-radius: 20px !important;
+    background: linear-gradient(120deg, #40358e, #7969dc) !important;
+    color: white !important;
+    box-shadow: 0 10px 25px rgba(79, 70, 160, 0.18);
+}
+
+.panel-guru .welcome h1 {
+    color: white !important;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.panel-guru .welcome p {
+    color: #eeeaff !important;
+    max-width: 650px;
+    line-height: 1.8;
+}
+
+.panel-guru .welcome-icon {
+    position: absolute;
+    right: 45px;
+    bottom: 15px;
+    font-size: 100px;
+    color: rgba(255,255,255,0.16);
+}
+
+/* JUDUL BAGIAN */
+.panel-guru .section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 25px 0 18px;
+}
+
+.panel-guru .section-heading h2 {
+    color: #292653;
+    font-size: 21px;
+    margin: 0;
+}
+
+.panel-guru .section-heading small {
+    color: #85859a;
+}
+
+/* KARTU STATISTIK */
+.panel-guru .stats {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px !important;
+    margin-bottom: 30px;
+}
+
+.panel-guru .stat-card {
+    background: white !important;
+    border: 1px solid #eeeef5;
+    border-radius: 17px !important;
+    padding: 23px !important;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 5px 18px rgba(40, 40, 90, 0.05);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.panel-guru .stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(40, 40, 90, 0.1);
+}
+
+.panel-guru .stat-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 21px;
+}
+
+.panel-guru .stat-icon.blue {
+    background: #e8edff;
+    color: #4969dc;
+}
+
+.panel-guru .stat-icon.purple {
+    background: #f0eaff;
+    color: #8957ce;
+}
+
+.panel-guru .stat-icon.green {
+    background: #e3f8ed;
+    color: #20a46b;
+}
+
+.panel-guru .stat-icon.orange {
+    background: #fff0df;
+    color: #ed963d;
+}
+
+.panel-guru .stat-number {
+    font-size: 27px;
+    font-weight: 700;
+    color: #292653;
+}
+
+.panel-guru .stat-label {
+    font-size: 12px;
+    color: #85859a;
+    margin-top: 4px;
+}
+
+/* KARTU TABEL */
+.panel-guru .task-card {
+    background: white !important;
+    border: 1px solid #eeeef5;
+    border-radius: 18px !important;
+    padding: 23px !important;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(40, 40, 90, 0.05);
+}
+
+.panel-guru .task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-guru .task-header h2 {
+    font-size: 18px;
+    color: #292653;
+    margin: 0;
+}
+
+.panel-guru .task-header h2 i {
+    color: #6556c5;
+    margin-right: 8px;
+}
+
+/* TABEL */
+.panel-guru .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.panel-guru table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.panel-guru table th {
+    background: #f5f4fc;
+    color: #625d85;
+    padding: 15px 13px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    border-bottom: 1px solid #eae8f4;
+}
+
+.panel-guru table td {
+    padding: 16px 13px;
+    color: #626278;
+    font-size: 13px;
+    border-bottom: 1px solid #f0eff5;
+}
+
+.panel-guru table tbody tr:hover {
+    background: #faf9ff;
+}
+
+.panel-guru .task-name {
+    color: #39336f;
+    font-weight: 600;
+}
+
+.panel-guru .task-name a {
+    color: #5549ad;
+    text-decoration: none;
+}
+
+.panel-guru .task-name a:hover {
+    color: #8a6ce0;
+}
+
+/* TOMBOL */
+.panel-guru .aksi {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.panel-guru .btn {
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.panel-guru .btn-ghost {
+    background: #f0effa !important;
+    color: #594cae !important;
+    border: 1px solid #e4e0f6;
+}
+
+.panel-guru .btn-ghost:hover {
+    background: #e5e0fa !important;
+}
+
+/* STATUS */
+.panel-guru .status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #fff0df;
+    color: #d98227;
+}
+
+/* DATA KOSONG */
+.panel-guru .empty {
+    padding: 30px 15px;
+    text-align: center;
+    color: #9291a6;
+}
+
+.panel-guru .empty i {
+    font-size: 35px;
+    color: #a69bdc;
+    margin-bottom: 10px;
+}
+
+.panel-guru .empty h3 {
+    color: #514b7e;
+    margin-bottom: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .panel-guru .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .panel-guru .main {
+        margin-left: 0 !important;
+        padding: 18px !important;
+    }
+
+    .panel-guru .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .panel-guru .welcome {
+        padding: 25px !important;
+    }
+
+    .panel-guru .welcome-icon {
+        display: none;
+    }
+
+    .panel-guru .section-heading,
+    .panel-guru .task-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
