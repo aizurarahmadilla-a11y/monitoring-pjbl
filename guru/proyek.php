@@ -1,123 +1,315 @@
+
 <?php
-require_once "../config/koneksi.php";
-require_once "../includes/auth.php";
-wajib_login('guru');
+require_once "../includes/guru_layout.php";
 
 $id_guru = (int) $_SESSION['id_user'];
+$status_boleh = ['draft', 'berjalan', 'selesai'];
+
+$form = [
+    'judul' => '',
+    'id_matkul' => '',
+    'deskripsi' => '',
+    'tujuan' => '',
+    'mulai' => '',
+    'deadline' => '',
+    'status' => 'draft'
+];
+
+$error = "";
+
+// Ambil daftar mata kuliah
+$hasil_matkul = $koneksi->query(
+    "SELECT id_matkul, nama_matkul
+     FROM mata_kuliah
+     ORDER BY nama_matkul ASC"
+);
+
+$daftar_matkul = $hasil_matkul->fetch_all(MYSQLI_ASSOC);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_cek();
     $aksi = $_POST['aksi'] ?? '';
 
     if ($aksi === 'tambah') {
-        $judul     = trim($_POST['judul_proyek'] ?? '');
-        $deskripsi = trim($_POST['deskripsi'] ?? '');
-        $tujuan    = trim($_POST['tujuan'] ?? '');
-        $mulai     = $_POST['tanggal_mulai'] ?: null;
-        $deadline  = $_POST['deadline'] ?: null;
-        $status    = $_POST['status'] ?? 'draft';
+        $form = [
+            'judul' => trim($_POST['judul'] ?? ''),
+            'id_matkul' => trim($_POST['id_matkul'] ?? ''),
+            'deskripsi' => trim($_POST['deskripsi'] ?? ''),
+            'tujuan' => trim($_POST['tujuan'] ?? ''),
+            'mulai' => trim($_POST['mulai'] ?? ''),
+            'deadline' => trim($_POST['deadline'] ?? ''),
+            'status' => $_POST['status'] ?? 'draft'
+        ];
 
-        if ($judul === '') {
-            set_pesan("Judul proyek wajib diisi.", "error");
-        } elseif (!in_array($status, ['draft', 'berjalan', 'selesai'], true)) {
-            set_pesan("Status tidak valid.", "error");
+        $mulai = tanggal_valid($form['mulai']);
+        $deadline = tanggal_valid($form['deadline']);
+        $id_matkul = (int) $form['id_matkul'];
+
+        if ($form['judul'] === '' || mb_strlen($form['judul']) > 150) {
+            $error = "Judul proyek wajib diisi (maksimal 150 huruf).";
+
+        } elseif ($id_matkul <= 0) {
+            $error = "Silakan pilih mata kuliah.";
+
+        } elseif ($mulai === false || $deadline === false) {
+            $error = "Format tanggal tidak valid.";
+
+        } elseif ($mulai && $deadline && $deadline < $mulai) {
+            $error = "Deadline tidak boleh lebih awal dari tanggal mulai.";
+
+        } elseif (!in_array($form['status'], $status_boleh, true)) {
+            $error = "Status proyek tidak valid.";
+
         } else {
-            $stmt = $koneksi->prepare(
-                "INSERT INTO proyek (id_guru, judul_proyek, deskripsi, tujuan, tanggal_mulai, deadline, status)
-                 VALUES (?, ?, ?, ?, ?, ?, ?)"
+            // Pastikan mata kuliah tersedia
+            $cek = $koneksi->prepare(
+                "SELECT id_matkul FROM mata_kuliah WHERE id_matkul = ?"
             );
-            $stmt->bind_param("issssss", $id_guru, $judul, $deskripsi, $tujuan, $mulai, $deadline, $status);
-            $stmt->execute();
-            set_pesan("Proyek berhasil ditambahkan.");
-        }
-    }
+            $cek->bind_param("i", $id_matkul);
+            $cek->execute();
 
-    if ($aksi === 'hapus') {
+            if (!$cek->get_result()->num_rows) {
+                $error = "Mata kuliah tidak ditemukan.";
+            } else {
+                $stmt = $koneksi->prepare(
+                    "INSERT INTO proyek
+                    (id_guru, id_matkul, judul_proyek, deskripsi,
+                     tujuan, tanggal_mulai, deadline, status)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
+                );
+
+                $stmt->bind_param(
+                    "iissssss",
+                    $id_guru,
+                    $id_matkul,
+                    $form['judul'],
+                    $form['deskripsi'],
+                    $form['tujuan'],
+                    $mulai,
+                    $deadline,
+                    $form['status']
+                );
+
+                $stmt->execute();
+                $id_baru = $koneksi->insert_id;
+
+                flash_set(
+                    'sukses',
+                    "Proyek berhasil dibuat. Sekarang bentuk kelompok dan tambahkan tugas."
+                );
+
+                ke_halaman("proyek_detail.php?id=" . $id_baru);
+            }
+        }
+
+    } elseif ($aksi === 'hapus') {
         $id = (int) ($_POST['id_proyek'] ?? 0);
-        $stmt = $koneksi->prepare("DELETE FROM proyek WHERE id_proyek = ? AND id_guru = ?");
+
+        $stmt = $koneksi->prepare(
+            "DELETE FROM proyek WHERE id_proyek = ? AND id_guru = ?"
+        );
+
         $stmt->bind_param("ii", $id, $id_guru);
         $stmt->execute();
-        set_pesan("Proyek dihapus.");
-    }
 
-    header("Location: proyek.php");
-    exit;
+        flash_set(
+            $stmt->affected_rows > 0 ? 'sukses' : 'error',
+            $stmt->affected_rows > 0
+                ? "Proyek dihapus."
+                : "Proyek tidak ditemukan."
+        );
+
+        ke_halaman("proyek.php");
+    }
 }
 
+// Ambil daftar proyek beserta mata kuliah
 $stmt = $koneksi->prepare(
-    "SELECT id_proyek, judul_proyek, tanggal_mulai, deadline, status
-     FROM proyek WHERE id_guru = ? ORDER BY created_at DESC"
+    "SELECT
+        p.id_proyek,
+        p.judul_proyek,
+        p.deadline,
+        p.status,
+        m.nama_matkul,
+        (SELECT COUNT(*) FROM kelompok k
+         WHERE k.id_proyek = p.id_proyek) AS jml_kelompok,
+        (SELECT COUNT(*) FROM tugas t
+         WHERE t.id_proyek = p.id_proyek) AS jml_tugas
+     FROM proyek p
+     LEFT JOIN mata_kuliah m ON m.id_matkul = p.id_matkul
+     WHERE p.id_guru = ?
+     ORDER BY p.created_at DESC"
 );
+
 $stmt->bind_param("i", $id_guru);
 $stmt->execute();
-$proyek = $stmt->get_result();
 
-$judul_halaman = "Proyek";
-include "../includes/header.php";
+$daftar = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+
+guru_header("Proyek", "proyek", "Proyek");
 ?>
-<h1>Proyek</h1>
-<?php tampilkan_pesan(); ?>
 
-<section class="kartu">
-    <h2>Tambah proyek</h2>
+<?php if ($error): ?>
+    <div class="alert alert-error" role="alert">
+        <?= e($error) ?>
+    </div>
+<?php endif; ?>
+
+<section class="task-card">
+    <div class="task-header">
+        <h2><i class="fa-solid fa-folder-open"></i> Proyek saya</h2>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Proyek</th>
+                    <th>Mata Kuliah</th>
+                    <th>Kelompok</th>
+                    <th>Tugas</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            <?php if (!$daftar): ?>
+                <tr>
+                    <td colspan="7">
+                        <div class="empty">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <h3>Belum ada proyek</h3>
+                            <p>Isi formulir di bawah untuk membuat proyek pertamamu.</p>
+                        </div>
+                    </td>
+                </tr>
+            <?php else: foreach ($daftar as $p): ?>
+                <tr>
+                    <td class="task-name">
+                        <a href="proyek_detail.php?id=<?= (int) $p['id_proyek'] ?>">
+                            <?= e($p['judul_proyek']) ?>
+                        </a>
+                    </td>
+
+                    <td><?= e($p['nama_matkul'] ?? '-') ?></td>
+                    <td><?= (int) $p['jml_kelompok'] ?></td>
+                    <td><?= (int) $p['jml_tugas'] ?></td>
+                    <td><?= e(tgl_indo($p['deadline'])) ?></td>
+
+                    <td>
+                        <span class="status status-<?= e($p['status']) ?>">
+                            <?= e($p['status']) ?>
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="aksi">
+                            <a class="btn btn-ghost btn-sm"
+                               href="proyek_detail.php?id=<?= (int) $p['id_proyek'] ?>">
+                                Kelola
+                            </a>
+
+                            <form method="POST"
+                                  onsubmit="return confirm('Hapus proyek ini beserta kelompok dan tugasnya?');">
+                                <?= csrf_field() ?>
+
+                                <input type="hidden" name="aksi" value="hapus">
+                                <input type="hidden" name="id_proyek"
+                                       value="<?= (int) $p['id_proyek'] ?>">
+
+                                <button type="submit" class="btn btn-danger btn-sm">
+                                    Hapus
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            <?php endforeach; endif; ?>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="task-card">
+    <div class="task-header">
+        <h2><i class="fa-solid fa-plus"></i> Buat proyek baru</h2>
+    </div>
+
     <form method="POST">
+        <?= csrf_field() ?>
+
         <input type="hidden" name="aksi" value="tambah">
 
-        <label for="judul_proyek">Judul proyek</label>
-        <input type="text" id="judul_proyek" name="judul_proyek" maxlength="150" required>
+        <div class="form-grid">
 
-        <label for="deskripsi">Deskripsi</label>
-        <textarea id="deskripsi" name="deskripsi" rows="3"></textarea>
-
-        <label for="tujuan">Tujuan pembelajaran</label>
-        <textarea id="tujuan" name="tujuan" rows="2"></textarea>
-
-        <div class="baris">
-            <div>
-                <label for="tanggal_mulai">Tanggal mulai</label>
-                <input type="date" id="tanggal_mulai" name="tanggal_mulai">
+            <div class="field full">
+                <label for="judul">Judul proyek</label>
+                <input type="text" id="judul" name="judul"
+                       maxlength="150" required
+                       value="<?= e($form['judul']) ?>">
             </div>
-            <div>
-                <label for="deadline">Deadline</label>
-                <input type="date" id="deadline" name="deadline">
-            </div>
-            <div>
-                <label for="status">Status</label>
-                <select id="status" name="status">
-                    <option value="draft">Draft</option>
-                    <option value="berjalan">Berjalan</option>
-                    <option value="selesai">Selesai</option>
+
+            <div class="field full">
+                <label for="id_matkul">Mata kuliah</label>
+
+                <select id="id_matkul" name="id_matkul" required>
+                    <option value="">-- Pilih Mata Kuliah --</option>
+
+                    <?php foreach ($daftar_matkul as $m): ?>
+                        <option value="<?= (int) $m['id_matkul'] ?>"
+                            <?= (string) $form['id_matkul'] === (string) $m['id_matkul']
+                                ? 'selected' : '' ?>>
+                            <?= e($m['nama_matkul']) ?>
+                        </option>
+                    <?php endforeach; ?>
                 </select>
             </div>
+
+            <div class="field full">
+                <label for="deskripsi">Deskripsi</label>
+                <textarea id="deskripsi" name="deskripsi"><?= e($form['deskripsi']) ?></textarea>
+            </div>
+
+            <div class="field full">
+                <label for="tujuan">Tujuan pembelajaran</label>
+                <textarea id="tujuan" name="tujuan"><?= e($form['tujuan']) ?></textarea>
+            </div>
+
+            <div class="field">
+                <label for="mulai">Tanggal mulai</label>
+                <input type="date" id="mulai" name="mulai"
+                       value="<?= e($form['mulai']) ?>">
+            </div>
+
+            <div class="field">
+                <label for="deadline">Deadline</label>
+                <input type="date" id="deadline" name="deadline"
+                       value="<?= e($form['deadline']) ?>">
+            </div>
+
+            <div class="field">
+                <label for="status">Status</label>
+
+                <select id="status" name="status">
+                    <?php foreach ($status_boleh as $s): ?>
+                        <option value="<?= e($s) ?>"
+                            <?= $form['status'] === $s ? 'selected' : '' ?>>
+                            <?= e(ucfirst($s)) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
         </div>
 
-        <button type="submit">Simpan proyek</button>
+        <div class="form-actions">
+            <button type="submit" class="btn">
+                Simpan proyek
+            </button>
+        </div>
     </form>
 </section>
 
-<h2>Daftar proyek</h2>
-<table>
-    <thead>
-        <tr><th>Judul</th><th>Mulai</th><th>Deadline</th><th>Status</th><th>Aksi</th></tr>
-    </thead>
-    <tbody>
-    <?php if ($proyek->num_rows === 0): ?>
-        <tr><td colspan="5">Belum ada proyek. Isi form di atas untuk membuat yang pertama.</td></tr>
-    <?php endif; ?>
-    <?php while ($p = $proyek->fetch_assoc()): ?>
-        <tr>
-            <td><?= e($p['judul_proyek']) ?></td>
-            <td><?= e($p['tanggal_mulai'] ?? '-') ?></td>
-            <td><?= e($p['deadline'] ?? '-') ?></td>
-            <td><span class="badge badge-<?= e($p['status']) ?>"><?= e($p['status']) ?></span></td>
-            <td>
-                <form method="POST" onsubmit="return confirm('Hapus proyek ini beserta kelompok dan tugasnya?');">
-                    <input type="hidden" name="aksi" value="hapus">
-                    <input type="hidden" name="id_proyek" value="<?= (int) $p['id_proyek'] ?>">
-                    <button type="submit" class="btn-kecil btn-bahaya">Hapus</button>
-                </form>
-            </td>
-        </tr>
-    <?php endwhile; ?>
-    </tbody>
-</table>
-<?php include "../includes/footer.php"; ?>
+<?php guru_footer(); ?>
